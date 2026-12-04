@@ -1,0 +1,528 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TP Games and Apps | Independent Game Developer</title>
+
+    <meta name="description" content="TP Games and Apps is an independent game development brand creating fun and engaging mobile games. Discover our games and get in touch.">
+
+    <meta name="theme-color" content="#ffffff">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: #202938;
+            background: #ffffff;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1120px;
+            margin: auto;
+        }
+
+        /* Navigation */
+
+        header {
+            border-bottom: 1px solid #eeeeee;
+            background: #ffffff;
+        }
+
+        nav {
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: #172033;
+        }
+
+        .logo span {
+            color: #5268e8;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+            color: #667085;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .nav-links a:hover {
+            color: #5268e8;
+        }
+
+        /* Hero */
+
+        .hero {
+            padding: 105px 0 95px;
+            text-align: center;
+            background: linear-gradient(180deg, #f7f8ff 0%, #ffffff 100%);
+        }
+
+        .eyebrow {
+            display: inline-block;
+            padding: 7px 15px;
+            border-radius: 30px;
+            background: #edf0ff;
+            color: #5268e8;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            max-width: 780px;
+            margin: auto;
+            font-size: clamp(38px, 6vw, 65px);
+            line-height: 1.12;
+            letter-spacing: -2.5px;
+            color: #172033;
+        }
+
+        .hero h1 span {
+            color: #5268e8;
+        }
+
+        .hero p {
+            max-width: 590px;
+            margin: 22px auto 30px;
+            color: #667085;
+            font-size: 17px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 13px 25px;
+            border-radius: 9px;
+            background: #5268e8;
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        .button:hover {
+            background: #4055d0;
+            transform: translateY(-2px);
+        }
+
+        .button-outline {
+            background: #ffffff;
+            color: #344054;
+            border: 1px solid #e1e5ed;
+            margin-left: 10px;
+        }
+
+        .button-outline:hover {
+            background: #f5f6fa;
+            color: #344054;
+        }
+
+        /* Sections */
+
+        section {
+            padding: 85px 0;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-heading h2 {
+            color: #172033;
+            font-size: 34px;
+            letter-spacing: -1px;
+        }
+
+        .section-heading p {
+            color: #7b8494;
+            margin-top: 10px;
+            font-size: 15px;
+        }
+
+        /* Game Card */
+
+        .game-card {
+            max-width: 850px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            border: 1px solid #e9ebf1;
+            border-radius: 18px;
+            overflow: hidden;
+            background: #ffffff;
+            box-shadow: 0 12px 35px rgba(20, 30, 60, 0.06);
+        }
+
+        .game-art {
+            min-height: 310px;
+            background: linear-gradient(145deg, #172c56, #536fe5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .cube-scene {
+            width: 170px;
+            height: 170px;
+            position: relative;
+            transform: rotate(-25deg);
+        }
+
+        .cube {
+            width: 65px;
+            height: 65px;
+            position: absolute;
+            transform: rotate(45deg) skew(-10deg, -10deg);
+            border-radius: 9px;
+            box-shadow: 12px 12px 25px rgba(0,0,0,0.2);
+        }
+
+        .cube-one {
+            background: #ffffff;
+            left: 48px;
+            top: 48px;
+        }
+
+        .cube-two {
+            background: #8fa6ff;
+            left: 5px;
+            top: 105px;
+            width: 42px;
+            height: 42px;
+        }
+
+        .cube-three {
+            background: #f5c76c;
+            left: 112px;
+            top: 5px;
+            width: 38px;
+            height: 38px;
+        }
+
+        .game-info {
+            padding: 38px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .game-label {
+            color: #5268e8;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .game-info h3 {
+            font-size: 27px;
+            color: #172033;
+            margin-bottom: 12px;
+        }
+
+        .game-info p {
+            color: #737d8d;
+            font-size: 14px;
+            margin-bottom: 22px;
+        }
+
+        .game-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 25px;
+        }
+
+        .game-tags span {
+            padding: 6px 11px;
+            border-radius: 20px;
+            background: #f1f3f8;
+            color: #586174;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        /* About */
+
+        .about {
+            background: #f8f9fc;
+        }
+
+        .about-content {
+            max-width: 750px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .about-content p {
+            color: #667085;
+            font-size: 16px;
+            margin-top: 15px;
+        }
+
+        /* Contact */
+
+        .contact-content {
+            max-width: 650px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .email-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #5268e8;
+            font-size: 17px;
+            font-weight: 700;
+            word-break: break-word;
+        }
+
+        /* Footer */
+
+        footer {
+            border-top: 1px solid #eeeeee;
+            padding: 27px 0;
+            text-align: center;
+            color: #9299a6;
+            font-size: 13px;
+        }
+
+        /* Mobile */
+
+        @media (max-width: 700px) {
+            nav {
+                flex-direction: column;
+                padding: 18px 0;
+            }
+
+            .nav-links {
+                gap: 18px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero {
+                padding: 75px 0;
+            }
+
+            .hero h1 {
+                letter-spacing: -1.5px;
+            }
+
+            .button-outline {
+                margin: 12px 0 0;
+            }
+
+            .game-card {
+                grid-template-columns: 1fr;
+            }
+
+            .game-art {
+                min-height: 230px;
+            }
+
+            .game-info {
+                padding: 28px;
+            }
+
+            section {
+                padding: 65px 0;
+            }
+
+            .section-heading h2 {
+                font-size: 29px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">TP Games <span>and Apps</span></a>
+
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#games">Our Games</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <main>
+        <section class="hero" id="home">
+            <div class="container">
+                <span class="eyebrow">Independent Game Developer</span>
+
+                <h1>
+                    Games made to be <span>played.</span>
+                </h1>
+
+                <p>
+                    Welcome to TP Games and Apps. We create fun,
+                    engaging and enjoyable gaming experiences for
+                    mobile players.
+                </p>
+
+                <a href="#games" class="button">Explore Our Games</a>
+                <a href="#contact" class="button button-outline">Get in Touch</a>
+            </div>
+        </section>
+
+        <!-- Games -->
+        <section id="games">
+            <div class="container">
+                <div class="section-heading">
+                    <h2>Our Games</h2>
+                    <p>Discover our games and start playing.</p>
+                </div>
+
+                <div class="game-card">
+
+                    <div class="game-art">
+                        <div class="cube-scene">
+                            <div class="cube cube-one"></div>
+                            <div class="cube cube-two"></div>
+                            <div class="cube cube-three"></div>
+                        </div>
+                    </div>
+
+                    <div class="game-info">
+                        <span class="game-label">Available on Google Play</span>
+
+                        <h3>Endless Cube Runner</h3>
+
+                        <p>
+                            Test your reflexes in Endless Cube Runner,
+                            an endless arcade game where you navigate
+                            through obstacles, challenge yourself and
+                            aim for a new high score.
+                        </p>
+
+                        <div class="game-tags">
+                            <span>Arcade</span>
+                            <span>Endless Runner</span>
+                            <span>Android</span>
+                        </div>
+
+                        <a
+                            href="https://play.google.com/store/apps/details?id=com.TP.EndlessCubeRunner"
+                            class="button"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            Get it on Google Play
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section class="about" id="about">
+            <div class="container">
+                <div class="section-heading">
+                    <h2>About TP Games and Apps</h2>
+                    <p>Independent development. Creative ideas. Fun experiences.</p>
+                </div>
+
+                <div class="about-content">
+                    <p>
+                        TP Games and Apps is an independent game
+                        development brand based in Bhutan.
+                    </p>
+
+                    <p>
+                        We focus on developing mobile games that
+                        are enjoyable, engaging and accessible
+                        to players. Our goal is to bring new
+                        ideas to life and continue creating
+                        entertaining gaming experiences.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact">
+            <div class="container">
+                <div class="contact-content">
+                    <div class="section-heading">
+                        <h2>Get in Touch</h2>
+                        <p>Have a question, suggestion or feedback?</p>
+                    </div>
+
+                    <p>
+                        For game support, feedback and other
+                        enquiries, feel free to contact us.
+                    </p>
+
+                    <a
+                        href="mailto:tezaypokhrel@gmail.com"
+                        class="email-link">
+                        tezaypokhrel@gmail.com
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>
+                &copy; <span id="year"></span>
+                TP Games and Apps. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+    </script>
+
+</body>
+</html>
